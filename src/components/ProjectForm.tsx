@@ -37,12 +37,26 @@ export function ProjectForm({ onCreated, defaultOwner }: Props) {
     setError('');
 
     try {
-      const response = await fetch('/api/projects', {
+      /*const response = await fetch('/api/projects', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(form),
+      });*/
+      const payload = {
+        name: form.name,
+        description: form.description,
+        due_date: form.due_date,
+        status: form.status,
+      };
+
+      const response = await fetch('/api/projects', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
@@ -84,8 +98,9 @@ export function ProjectForm({ onCreated, defaultOwner }: Props) {
           <span>Owner</span>
           <input
             value={form.owner}
-            onChange={(event) => setForm((current) => ({ ...current, owner: event.target.value }))}
-            placeholder="Ex: Andrei"
+            //onChange={(event) => setForm((current) => ({ ...current, owner: event.target.value }))}
+            //placeholder="Ex: Andrei"
+            readOnly
           />
         </label>
 

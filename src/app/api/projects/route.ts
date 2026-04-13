@@ -54,10 +54,11 @@ export async function POST(request: NextRequest) {
 
   const name = String(body.name ?? '').trim();
   const description = body.description ? String(body.description).trim() : null;
-  const owner =
+  /*const owner =
     body.owner && String(body.owner).trim()
       ? String(body.owner).trim()
-      : currentUser.display_name || currentUser.username;
+      : currentUser.display_name || currentUser.username;*/
+  const owner = currentUser.display_name || currentUser.username;
   const dueDate = body.due_date ? String(body.due_date) : null;
   const status = String(body.status ?? 'planned') as ProjectStatus;
 

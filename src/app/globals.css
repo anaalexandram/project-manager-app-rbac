@@ -34,6 +34,7 @@
 /* Scroll lin atunci când apar ancore sau navigare internă. */
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 /*
@@ -75,11 +76,23 @@ textarea,
 select {
   width: 100%;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(14, 20, 39, 0.88);
   color: var(--text);
   border-radius: 14px;
   padding: 0.9rem 1rem;
   outline: none;
+}
+
+select option {
+  background: #121932;
+  color: var(--text);
+}
+
+input[readonly],
+textarea[readonly] {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  cursor: default;
 }
 
 /* Indică vizual focus-ul activ în formulare. */
