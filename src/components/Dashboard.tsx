@@ -67,7 +67,7 @@ export function Dashboard({ currentUser }: Props) {
 
       <section className="hero">
         <div>
-          <p className="eyebrow">Demo full-stack autentificat + autorizare pe roluri</p>
+          <p className="eyebrow">Proiect licenta Ana Matei</p>
           <h1>Management proiecte</h1>
           <p>
             Ești conectat ca <strong>{formatAppRole(currentUser.role)}</strong>.{' '}
