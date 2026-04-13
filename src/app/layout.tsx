@@ -11,8 +11,8 @@ import './globals.css';
 //   - metadatele de bază utile pentru browser și SEO.
 // ============================================================================
 export const metadata: Metadata = {
-  title: 'Project Manager Demo',
-  description: 'Aplicație simplă pentru management de proiecte și task-uri, cu autentificare.',
+  title: 'Project Manager',
+  description: 'Aplicație pentru management de proiecte și task-uri, cu autentificare.',
 };
 
 // ============================================================================
