@@ -1,0 +1,608 @@
+/*
+  ============================================================================
+  Stilurile globale ale aplicației
+  ----------------------------------------------------------------------------
+  Acest fișier conține:
+    - resetări de bază;
+    - variabile CSS reutilizabile;
+    - stilurile pentru dashboard;
+    - stilurile pentru paginile de autentificare;
+    - stilurile responsive.
+  ============================================================================
+*/
+
+:root {
+  --bg: #0b1020;
+  --panel: #121932;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --text: #eef2ff;
+  --muted: #a5b4d4;
+  --accent: #7c9cff;
+  --accent-soft: rgba(124, 156, 255, 0.15);
+  --danger: #ff7070;
+  --success: #51d27a;
+  --warning: #f2c86b;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+  --radius: 22px;
+}
+
+/* Box model previzibil pentru toate elementele. */
+* {
+  box-sizing: border-box;
+}
+
+/* Scroll lin atunci când apar ancore sau navigare internă. */
+html {
+  scroll-behavior: smooth;
+}
+
+/*
+  Stilurile de bază pentru body.
+  Definim fundalul general, culoarea textului și fontul implicit.
+*/
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(124, 156, 255, 0.18), transparent 28%),
+    linear-gradient(180deg, #090d19 0%, #0f1630 100%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Link-urile moștenesc culoarea și nu sunt subliniate implicit. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Form controls moștenesc fontul global. */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Cursor clar pentru butoane. */
+button {
+  cursor: pointer;
+}
+
+/* Stil comun pentru input, textarea și select. */
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  outline: none;
+}
+
+/* Indică vizual focus-ul activ în formulare. */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(124, 156, 255, 0.8);
+  box-shadow: 0 0 0 4px rgba(124, 156, 255, 0.14);
+}
+
+/* Stil de bază pentru butoane. */
+button,
+.secondary-button,
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  border: none;
+  padding: 0.85rem 1.1rem;
+  font-weight: 600;
+}
+
+/* Butonul principal folosește accentul aplicației. */
+button,
+.secondary-button.primary {
+  background: var(--accent);
+  color: #0d1633;
+}
+
+/* Feedback vizual pentru starea disabled. */
+button:disabled,
+.danger-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Varianta de buton secundar este mai discretă. */
+.secondary-button {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Varianta pentru acțiuni destructive. */
+.danger-button {
+  background: rgba(255, 112, 112, 0.16);
+  color: #ffd2d2;
+  border: 1px solid rgba(255, 112, 112, 0.3);
+}
+
+/* Containerul central al paginilor principale. */
+.page-shell {
+  width: min(1120px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+/* Spațiere mică înaintea link-ului de întoarcere. */
+.page-back-link {
+  margin-bottom: 1rem;
+}
+
+/* Hero-ul de pe dashboard. */
+.hero {
+  padding: 2rem;
+  border: 1px solid var(--panel-border);
+  border-radius: calc(var(--radius) + 6px);
+  background: linear-gradient(135deg, rgba(124, 156, 255, 0.14), rgba(255, 255, 255, 0.04));
+  box-shadow: var(--shadow);
+}
+
+/* Titlurile mari din hero și din header-ul paginii de proiect. */
+.hero h1,
+.project-header h1,
+.auth-hero h1 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* Text secundar afișat în mai multe zone ale interfeței. */
+.hero p,
+.project-header p,
+.panel__header p,
+.card__header p,
+.task-item p,
+.auth-hero p {
+  color: var(--muted);
+}
+
+/* Mic titlu decorativ de tip eyebrow. */
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: #c6d1ff;
+}
+
+/* Grid-uri reutilizabile pentru cardurile de statistici și proiecte. */
+.stats-grid,
+.card-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Panourile principale împart același stil vizual. */
+.stat-card,
+.panel,
+.card,
+.task-item {
+  border: 1px solid var(--panel-border);
+  background: rgba(14, 20, 39, 0.88);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  padding: 1.2rem 1.3rem;
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.stat-card strong {
+  font-size: 1.9rem;
+}
+
+.panel {
+  padding: 1.35rem;
+  margin-top: 1.25rem;
+}
+
+/* Header-ul comun al zonelor protejate. */
+.app-header {
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app-header h2 {
+  margin: 0.2rem 0 0;
+}
+
+.app-header__right,
+.app-header__user {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.app-header__user {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+}
+
+.app-header__user span,
+.app-header__user small {
+  color: var(--muted);
+}
+
+/* Flex layouts pentru headere și zonele superioare ale cardurilor. */
+.panel__header,
+.card__header,
+.task-item__top,
+.project-header__content {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel__header {
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.panel__header h2,
+.card__header h3,
+.task-item__top h3 {
+  margin: 0;
+}
+
+.card {
+  padding: 1.1rem;
+}
+
+/* Grid-ul de metadate pentru owner, deadline, număr task-uri etc. */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.meta-grid--wide {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.meta-grid dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 0.3rem;
+}
+
+.meta-grid dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Layout-ul formularelor. */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-grid label,
+.inline-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-grid label span,
+.inline-field span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.form-error {
+  color: #ffc3c3;
+  margin: 0.75rem 0 0;
+}
+
+/* Badge-uri folosite pentru statusuri. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.42rem 0.82rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--planned,
+.badge--todo {
+  background: rgba(242, 200, 107, 0.16);
+  color: #ffe3aa;
+}
+
+.badge--active,
+.badge--doing {
+  background: rgba(124, 156, 255, 0.16);
+  color: #cfd9ff;
+}
+
+.badge--on_hold {
+  background: rgba(255, 150, 102, 0.16);
+  color: #ffd2b8;
+}
+
+.badge--completed,
+.badge--done {
+  background: rgba(81, 210, 122, 0.16);
+  color: #bff4cf;
+}
+
+/* Lista de task-uri este un grid vertical simplu. */
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.task-item {
+  padding: 1rem;
+}
+
+.task-item__bottom,
+.inline-actions,
+.inline-actions--space-between {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.task-item__bottom,
+.inline-actions--space-between {
+  justify-content: space-between;
+  margin-top: 0.85rem;
+}
+
+/*
+  Zona de autentificare.
+  Avem două coloane pe desktop:
+    - explicații / demo account;
+    - formularul propriu-zis.
+*/
+.auth-page {
+  width: min(1120px, calc(100vw - 2rem));
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.auth-hero,
+.auth-panel {
+  min-height: 420px;
+}
+
+.auth-hero {
+  border: 1px solid var(--panel-border);
+  border-radius: calc(var(--radius) + 6px);
+  background: linear-gradient(135deg, rgba(124, 156, 255, 0.18), rgba(255, 255, 255, 0.04));
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  padding: 2rem;
+}
+
+.auth-hero__content {
+  max-width: 560px;
+}
+
+.auth-demo {
+  margin-top: 1.5rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-demo strong {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.auth-demo p {
+  margin: 0.2rem 0;
+}
+
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-panel__header {
+  grid-column: 1 / -1;
+}
+
+.auth-footer {
+  margin-top: 1.1rem;
+  color: var(--muted);
+}
+
+.auth-footer a {
+  color: #d7e0ff;
+}
+
+/* Adaptări responsive pentru ecrane mai mici. */
+@media (max-width: 900px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 0 2rem;
+  }
+
+  .auth-hero,
+  .auth-panel {
+    min-height: unset;
+  }
+}
+
+@media (max-width: 800px) {
+  .panel__header,
+  .card__header,
+  .task-item__top,
+  .project-header__content,
+  .task-item__bottom,
+  .inline-actions--space-between,
+  .app-header,
+  .app-header__right {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-header__user {
+    align-items: flex-start;
+  }
+
+  .form-grid,
+  .meta-grid,
+  .meta-grid--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* ========================================================================== */
+/* Elemente suplimentare pentru varianta cu roluri și membri de proiect        */
+/* ========================================================================== */
+
+.muted-text {
+  color: var(--muted);
+}
+
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card__footer--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.role-pill--admin {
+  background: rgba(255, 196, 64, 0.16);
+  color: #ffe7a6;
+}
+
+.role-pill--member {
+  background: rgba(124, 156, 255, 0.16);
+  color: #d2dcff;
+}
+
+.role-pill--owner {
+  background: rgba(81, 210, 122, 0.16);
+  color: #bff4cf;
+}
+
+.role-pill--editor {
+  background: rgba(124, 156, 255, 0.16);
+  color: #d2dcff;
+}
+
+.role-pill--viewer {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3f6ff;
+}
+
+.members-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.member-card {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.member-card p {
+  margin: 0.3rem 0 0;
+}
+
+.member-card__meta,
+.member-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.member-add-box {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.member-add-box h3 {
+  margin-top: 0;
+}

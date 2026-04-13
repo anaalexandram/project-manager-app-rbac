@@ -1,0 +1,47 @@
+{
+  "name": "project-manager-app",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Aplicație demo full-stack pentru management de proiecte, cu autentificare user/parolă, construită cu Next.js și Supabase.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.56.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.8.0"
+  },
+  "x-notes": {
+    "general": "JSON nu suportă comentarii reale. Câmpul x-notes este folosit aici doar pentru documentare internă.",
+    "what_changed_in_1_1_0": [
+      "A fost adăugat un modul simplu de autentificare pe bază de user/parolă.",
+      "Autentificarea este implementată în backend-ul Next.js cu cookie-uri semnate server-side.",
+      "Baza de date folosește o migrare incrementală nouă: database/002_auth_update.sql."
+    ],
+    "scripts": {
+      "dev": "Pornește serverul Next.js în modul dezvoltare.",
+      "build": "Generează build-ul de producție.",
+      "start": "Rulează build-ul de producție local, după npm run build."
+    },
+    "dependencies": {
+      "next": "Framework-ul full-stack care oferă atât UI, cât și route handlers pentru backend.",
+      "react": "Biblioteca UI folosită pentru componente.",
+      "react-dom": "Integrarea React pentru randare în browser și pe server.",
+      "@supabase/supabase-js": "Clientul oficial pentru comunicarea cu Supabase."
+    },
+    "important_env_vars": {
+      "SUPABASE_URL": "URL-ul instanței Supabase.",
+      "SUPABASE_SERVICE_ROLE_KEY": "Cheia server-side folosită de backend pentru acces la baza de date.",
+      "SESSION_SECRET": "Secretul folosit pentru semnarea sesiunilor autentificate."
+    }
+  }
+}

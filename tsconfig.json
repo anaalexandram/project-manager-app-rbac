@@ -1,0 +1,59 @@
+{
+  // Ținta minimă de JavaScript generată / asumată de TypeScript.
+  "compilerOptions": {
+    // ES2017 este suficient pentru acest demo.
+    "target": "ES2017",
+
+    // Bibliotecile de tipuri disponibile în proiect.
+    // `dom` și `dom.iterable` sunt necesare pentru codul din browser,
+    // iar `esnext` oferă tipuri moderne de limbaj.
+    "lib": ["dom", "dom.iterable", "esnext"],
+
+    // În acest proiect folosim doar TypeScript, fără fișiere .js în compilare.
+    "allowJs": false,
+
+    // Reduce zgomotul din tipurile bibliotecilor externe.
+    "skipLibCheck": true,
+
+    // Activează verificări stricte de tipuri.
+    "strict": true,
+
+    // Next.js se ocupă de build; TypeScript nu trebuie să emită fișiere separat.
+    "noEmit": true,
+
+    // Permite interoperabilitate mai comodă cu module CommonJS / ES modules.
+    "esModuleInterop": true,
+
+    // Modulul folosit de bundler-ul modern al Next.js.
+    "module": "esnext",
+
+    // Strategia de rezolvare a importurilor potrivită pentru ecosistemul bundler.
+    "moduleResolution": "bundler",
+
+    // Permite importul de JSON ca module.
+    "resolveJsonModule": true,
+
+    // Fiecare fișier este tratat izolat, util pentru toolchain-ul Next.
+    "isolatedModules": true,
+
+    // JSX-ul este lăsat pentru prelucrare de către Next.js.
+    "jsx": "preserve",
+
+    // Optimizează build-urile incremental în dezvoltare.
+    "incremental": true,
+
+    // Plugin-ul oficial Next pentru diagnosticări suplimentare.
+    "plugins": [{ "name": "next"}],
+
+    // Aliasul `@/` scurtează importurile și evită relative paths lungi.
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+
+  // Fișiere incluse în verificarea TypeScript.
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+
+  // Fișiere / directoare excluse explicit.
+  "exclude": ["node_modules"]
+}

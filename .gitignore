@@ -1,0 +1,13 @@
+# Dependențele instalate local de npm.
+# Acest folder poate fi regenerat oricând cu `npm install`.
+node_modules
+
+# Fișiere generate automat de Next.js la build / dev.
+.next
+
+# Variabile locale de mediu.
+# Conține chei secrete și nu trebuie urcat în Git.
+.env.local
+
+# Fișiere locale generate de Vercel CLI / integrarea Vercel.
+.vercel
